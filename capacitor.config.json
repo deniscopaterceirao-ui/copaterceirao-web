@@ -1,0 +1,8 @@
+{
+  "appId": "com.mopes.app",
+  "appName": "Mopes",
+  "webDir": "build",
+  "android": {
+    "allowMixedContent": false
+  }
+}
