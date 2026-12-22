@@ -1,4 +1,4 @@
-# mopes-webcomponent
+# copaterceirao-web
 to do:
 - PELO AMOR DE DEUS O ESQUECI MINHA SENHA
 - [BUG] Infração contabilisa em todos os campeonatos
@@ -12,7 +12,7 @@ to do:
 - adicionar e remover sumulas campeonato
 - adicionar zerar por tempo: volei parametro
 - refazer layout campeonato e login
-- Video como usar o mopes
+- Video como usar a Copa Terceirão
 - Dashboards de tabela de jogos/ artilheiro e goleiro menos vazado
 - alias de pontos e faltas
 - aumentar banco de dados

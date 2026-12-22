@@ -38,7 +38,7 @@ export default function useSign() {
     console.log(data)
     try {
       const requiredFields = [
-        { value: data.role, label: "Como você utilizará o mopes" },
+        { value: data.role, label: "Como você utilizará a Copa Terceirão" },
         { value: data.name, label: "Nome completo" },
         { value: data.email, label: "Email" },
         { value: data.login, label: "Login" },

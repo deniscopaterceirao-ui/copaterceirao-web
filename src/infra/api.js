@@ -13,7 +13,7 @@ api.interceptors.request.use(function (config) {
   return config;
 });
 // Disparado quando a API responde 403; o ForbiddenListener mostra "Sem acesso" e volta.
-export const FORBIDDEN_EVENT = "mopes:forbidden";
+export const FORBIDDEN_EVENT = "copaterceirao:forbidden";
 
 api.interceptors.response.use(
   (resp) => resp,

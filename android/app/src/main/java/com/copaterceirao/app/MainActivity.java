@@ -1,4 +1,4 @@
-package com.mopes.app;
+package com.copaterceirao.app;
 
 import com.getcapacitor.BridgeActivity;
 

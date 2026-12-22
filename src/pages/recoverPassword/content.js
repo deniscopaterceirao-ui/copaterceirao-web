@@ -1,5 +1,5 @@
 export const content = {
-  title: "Mopes",
+  title: "Copa Terceirão",
   user: {
     text: "Email",
     placeholder: "Digite seu Email",

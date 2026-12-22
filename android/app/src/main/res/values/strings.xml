@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Mopes</string>
-    <string name="title_activity_main">Mopes</string>
-    <string name="package_name">com.mopes.app</string>
-    <string name="custom_url_scheme">com.mopes.app</string>
+    <string name="app_name">Copa Terceirão</string>
+    <string name="title_activity_main">Copa Terceirão</string>
+    <string name="package_name">com.copaterceirao.app</string>
+    <string name="custom_url_scheme">com.copaterceirao.app</string>
 </resources>

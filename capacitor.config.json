@@ -1,6 +1,6 @@
 {
-  "appId": "com.mopes.app",
-  "appName": "Mopes",
+  "appId": "com.copaterceirao.app",
+  "appName": "Copa Terceirão",
   "webDir": "build",
   "android": {
     "allowMixedContent": false

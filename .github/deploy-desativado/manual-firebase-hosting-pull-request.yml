@@ -1,4 +1,4 @@
-# DESATIVADO: deploy da época do Mopes (Firebase app-mopes / mopes-b770c, API no Heroku).
+# DESATIVADO: deploy antigo (Firebase Hosting + API no Heroku).
 # Para reativar: descomente e mova este arquivo de volta para .github/workflows/,
 # ajustando projeto Firebase, URL da API e o secret do service account.
 #
@@ -15,11 +15,11 @@
 #         required: true
 # env:
 #   CI: false
-#   REACT_APP_API_HOST: https://mope-api.herokuapp.com
+#   REACT_APP_API_HOST: https://copaterceirao-api.herokuapp.com
 #   REACT_APP_FIREBASE_API_KEY: AIzaSyDqr4lEXh0R9kduJninFaUI1teIhev0pFQ
-#   REACT_APP_FIREBASE_AUTH_DOMAIN: mopes-b770c.firebaseapp.com
-#   REACT_APP_FIREBASE_PROJECT_ID: mopes-b770c
-#   REACT_APP_FIREBASE_STORAGE_BUCKET: mopes-b770c.appspot.com
+#   REACT_APP_FIREBASE_AUTH_DOMAIN: copaterceirao.firebaseapp.com
+#   REACT_APP_FIREBASE_PROJECT_ID: copaterceirao
+#   REACT_APP_FIREBASE_STORAGE_BUCKET: copaterceirao.appspot.com
 #   REACT_APP_FIREBASE_MESSAGE_SENDER_ID: 129586685952
 #   REACT_APP_FIREBASE_APP_ID: 1:129586685952:web:b492f7684939078ea0d0e5
 #   REACT_APP_FIREBASE_MEASUREMENT_ID: G-5DSE9RW0EP
@@ -34,5 +34,5 @@
 #       - uses: FirebaseExtended/action-hosting-deploy@v0
 #         with:
 #           repoToken: "${{ secrets.GITHUB_TOKEN }}"
-#           firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_MOPES_B770C }}"
-#           projectId: mopes-b770c
+#           firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_COPATERCEIRAO }}"
+#           projectId: copaterceirao

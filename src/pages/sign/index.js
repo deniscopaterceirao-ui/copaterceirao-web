@@ -21,7 +21,7 @@ const Sign = () => {
             {isLoading && <Loading status={true} />}
           </div>
           <div className="flex flex-col items-center justify-center">
-            <label className="text-sm" for="categoryUser">Como você utilizará o mopes? </label>
+            <label className="text-sm" for="categoryUser">Como você utilizará a Copa Terceirão? </label>
             <select
               ref={form.role}
               className="p-3 block text-sm w-full border rounded-md my-2 focus:outline-none focus:ring-1 focus:ring-green-600"
