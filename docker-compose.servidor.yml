@@ -1,0 +1,26 @@
+name: copaterceirao-web
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        REACT_APP_FIREBASE_API_KEY: ${REACT_APP_FIREBASE_API_KEY:-}
+        REACT_APP_FIREBASE_AUTH_DOMAIN: ${REACT_APP_FIREBASE_AUTH_DOMAIN:-}
+        REACT_APP_FIREBASE_PROJECT_ID: ${REACT_APP_FIREBASE_PROJECT_ID:-}
+        REACT_APP_FIREBASE_STORAGE_BUCKET: ${REACT_APP_FIREBASE_STORAGE_BUCKET:-}
+        REACT_APP_FIREBASE_MESSAGE_SENDER_ID: ${REACT_APP_FIREBASE_MESSAGE_SENDER_ID:-}
+        REACT_APP_FIREBASE_APP_ID: ${REACT_APP_FIREBASE_APP_ID:-}
+        REACT_APP_FIREBASE_MEASUREMENT_ID: ${REACT_APP_FIREBASE_MEASUREMENT_ID:-}
+    restart: unless-stopped
+    init: true
+    environment:
+      API_HOST: api
+    ports:
+      - "${SITE_PORTA:-47190}:3001"
+    networks: [copaterceirao]
+
+networks:
+  copaterceirao:
+    name: ${REDE_COPA:-copaterceirao}
+    external: true
