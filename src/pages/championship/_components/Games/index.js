@@ -51,7 +51,7 @@ function Versus({ items, render }) {
   );
 }
 
-export function Games({ game, started, teams }) {
+export function Games({ game, started, teams, onTeamsChange }) {
   const {
     setOpenEditGame,
     openEditGame,
@@ -65,6 +65,7 @@ export function Games({ game, started, teams }) {
   } = useGames({
     gameId: game.id,
     teams: game.teams ? [...game.teams] : [],
+    onTeamsChange,
   });
 
   return (

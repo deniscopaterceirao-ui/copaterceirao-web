@@ -33,6 +33,7 @@ export function Championship() {
     loadingTeams,
     savingTeam,
     toggleTeam,
+    fetchChampionship,
   } = useChampionship();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -225,8 +226,8 @@ export function Championship() {
           <div className="mt-6 border-t pt-4">
             <Keys
               championshipKeys={payload.championshipKeys}
-              championshipId={searchParams.get("id")}
               teams={teams}
+              onTeamsChange={fetchChampionship}
             />
             {looseSumulas.length > 0 && (
               <>

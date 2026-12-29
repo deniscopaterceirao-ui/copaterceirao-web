@@ -2,7 +2,7 @@ import { useSnackbar } from "notistack";
 import { useEffect, useRef, useState } from "react";
 import api from "../../../../infra/api";
 
-export function useGames({ gameId, teams }) {
+export function useGames({ gameId, teams, onTeamsChange }) {
   const [openEditGame, setOpenEditGame] = useState(false);
   const [teamsState, setTeams] = useState(teams);
   const [teamsToAdd, setTeamsToAdd] = useState(teams);
@@ -34,6 +34,7 @@ export function useGames({ gameId, teams }) {
       setLoading(false);
       setTeams(data?.teams);
       setOpenEditGame(false);
+      onTeamsChange?.();
     } catch (error) {
       setLoading(false);
       enqueueSnackbar("Na trave!! Ocorreu um erro ao adicionar os times", {
@@ -52,6 +53,7 @@ export function useGames({ gameId, teams }) {
       setTeams([]);
       setTeamsToAdd([]);
       setOpenEditGame(false);
+      onTeamsChange?.();
     } catch (error) {
       setLoading(false);
       enqueueSnackbar("Na trave!! Ocorreu um erro ao adicionar os times", {
