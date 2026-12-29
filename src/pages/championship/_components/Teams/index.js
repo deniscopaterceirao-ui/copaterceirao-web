@@ -10,14 +10,29 @@ export function Teams({
   onToggle,
 }) {
   return (
-    <section className="mt-6 border-t pt-4">
-      <div className="flex items-center justify-between">
-        <h4 className="text-lg font-bold">{page.teamsTitle}</h4>
+    <details className="group mt-6 border-t pt-4">
+      <summary className="flex min-h-[48px] cursor-pointer list-none items-center gap-3 rounded-lg border px-4 py-2 hover:bg-zinc-50 focus:outline-none focus-visible:ring-1 focus-visible:ring-green-600 [&::-webkit-details-marker]:hidden">
+        <h4 className="flex-1 text-lg font-bold">{page.teamsTitle}</h4>
         <span className="rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-800">
           {enrolledCount} {enrolledCount === 1 ? "inscrito" : "inscritos"}
         </span>
-      </div>
-      <p className="mb-2 text-sm text-zinc-600">
+        <svg
+          className="h-5 w-5 text-green-600 transition-transform group-open:rotate-180"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            d="M19 9l-7 7-7-7"
+          />
+        </svg>
+      </summary>
+      <p className="mb-2 mt-3 text-sm text-zinc-600">
         {locked ? page.teamsLocked : page.teamsHint}
       </p>
       <Loading status={loading} />
@@ -53,6 +68,6 @@ export function Teams({
           </li>
         ))}
       </ul>
-    </section>
+    </details>
   );
 }
