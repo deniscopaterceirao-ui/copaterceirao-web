@@ -56,7 +56,11 @@ function Championchip() {
       <List
         onSearch={(items, searchValue) => defaultSearch(items, searchValue)}
         items={championships}
-        itemBuilder={(item) => `#${item.id} - ${item.name}`}
+        itemBuilder={(item) => 
+          `#${item.id} - ${item.name}${
+            item.category ? ` (${item.category.name})` : ""
+          }`
+        }
         onEdit={(championship) => {
           navigate("/championship?id=" + championship.id);
         }}

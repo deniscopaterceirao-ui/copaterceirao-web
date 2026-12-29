@@ -1,5 +1,4 @@
-export const teamLabel = ({ id, name, category }) =>
-  `${name || `Time #${id}`}${category ? ` (${category.name})` : ""}`;
+export const teamLabel = ({ id, name }) => name || `Time #${id}`;
 
 export const page = {
   updateChampionshipConfirm: "Atualizar Campeonato",

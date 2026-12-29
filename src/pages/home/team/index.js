@@ -36,7 +36,9 @@ function Team() {
         items={teams}
         itemBuilder={(team) =>
           team.name ? (
-            `#${team.id} - ${team.name}`
+            `#${team.id} - ${team.name}${
+              team.category ? ` (${team.category.name})` : ""
+            }`
           ) : (
             <i>#{team.id} - Informações pendentes</i>
           )

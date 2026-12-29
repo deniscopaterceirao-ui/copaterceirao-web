@@ -120,6 +120,13 @@ export function Championship() {
           )}
         </div>
 
+        {payload.category && (
+          <div className="my-4">
+            <p>{page.titleCategory}</p>
+            <p className="font-bold">{payload.category.name}</p>
+          </div>
+        )}
+
         <div className="flex flex-wrap items-center">
           <p>Nome</p>
           <input
@@ -207,7 +214,6 @@ export function Championship() {
 
         <Teams
           teams={payload.started ? enrolledTeams : teams}
-          categoryId={payload.categoryId}
           enrolledCount={enrolledTeams.length}
           locked={Boolean(payload.started)}
           loading={loadingTeams}
