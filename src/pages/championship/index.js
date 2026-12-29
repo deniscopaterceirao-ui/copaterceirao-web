@@ -43,7 +43,7 @@ export function Championship() {
     (payload.championshipKeys?.length || 0) > 0 || looseSumulas.length > 0;
 
   return (
-    <Background fullScreen>
+    <Background fullScreen height="auto">
       <Header
         back={true}
         title={

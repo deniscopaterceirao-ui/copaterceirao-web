@@ -8,7 +8,7 @@ const Login = () => {
   const { loginHandler, form, setForm } = useLogin();
 
   return (
-    <Background height="100%">
+    <Background>
       <BackgroundContent>
         <div className="mx-4 w-[300px]">
         <h3 className="text-5xl mb-10 font-bold text-center">
