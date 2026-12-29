@@ -9,9 +9,10 @@ import { Background } from "../../components/background";
 import { BackgroundContent } from "../../components/backgroundContent";
 import { Header } from "../../components/header";
 import { Loading } from "../../components/loading";
-import { page } from "./content";
+import { page, teamLabel } from "./content";
 import { Games } from "./_components/Games";
 import { Keys } from "./_components/Keys";
+import { Teams } from "./_components/Teams";
 import { useChampionship } from "./useChampionship";
 
 export function Championship() {
@@ -28,6 +29,10 @@ export function Championship() {
     openResetChampionship,
     setOpenResetChampionship,
     teams,
+    enrolledTeams,
+    loadingTeams,
+    savingTeam,
+    toggleTeam,
   } = useChampionship();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -200,6 +205,16 @@ export function Championship() {
           </>
         )}
 
+        <Teams
+          teams={payload.started ? enrolledTeams : teams}
+          categoryId={payload.categoryId}
+          enrolledCount={enrolledTeams.length}
+          locked={Boolean(payload.started)}
+          loading={loadingTeams}
+          saving={savingTeam}
+          onToggle={toggleTeam}
+        />
+
         {hasBracket && (
           <div className="mt-6 border-t pt-4">
             <Keys
@@ -227,7 +242,19 @@ export function Championship() {
         }}
       >
         <DialogTitle>{page.startChampionshipDialog}</DialogTitle>
-        <DialogContent>{page.startChampionshipDialogContent}</DialogContent>
+        <DialogContent>
+          <p>{page.startChampionshipDialogContent}</p>
+          <p className="mt-4 font-bold">
+            {enrolledTeams.length >= 2
+              ? `${enrolledTeams.length} times vão jogar:`
+              : page.teamsMinimum}
+          </p>
+          <ul className="list-disc pl-5">
+            {enrolledTeams.map((team) => (
+              <li key={team.id}>{teamLabel(team)}</li>
+            ))}
+          </ul>
+        </DialogContent>
         <DialogActions className="text-center">
           <button
             className="rounded-xl text-white bg-green-500 hover:bg-green-600 active:bg-green-700 p-3"
@@ -238,7 +265,8 @@ export function Championship() {
             {page.cancelStart}
           </button>
           <button
-            className="rounded-xl text-white bg-green-500 hover:bg-green-600 active:bg-green-700 p-3"
+            className="rounded-xl text-white bg-green-500 hover:bg-green-600 active:bg-green-700 p-3 disabled:opacity-50"
+            disabled={enrolledTeams.length < 2}
             onClick={() => {
               startChampionship(searchParams.get("id"));
             }}

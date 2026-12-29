@@ -1,7 +1,9 @@
 import { useSnackbar } from "notistack";
 import { useEffect, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "react-query";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import api from "../../infra/api";
+import { useTeamService } from "../../services/useTeamService";
 
 export function useChampionship() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -11,9 +13,48 @@ export function useChampionship() {
   const [payload, setPayload] = useState({});
   const [championshipKeys, setChampionshipKeys] = useState([]);
   const [payloadEdit, setPayloadEdit] = useState({});
-  const [teams, setTeams] = useState([]);
   const [openStartChampionship, setOpenStartChampionship] = useState(false);
   const [openResetChampionship, setOpenResetChampionship] = useState(false);
+
+  const championshipId = searchParams.get("id");
+  const queryClient = useQueryClient();
+  const { fetchTeams } = useTeamService();
+  const { data: allTeams, isLoading: loadingTeams } = useQuery(
+    "teams",
+    fetchTeams
+  );
+  const teams = [...(allTeams || [])]
+    .map((team) => ({
+      ...team,
+      enrolled: team.championships.some(
+        ({ id }) => String(id) === championshipId
+      ),
+    }))
+    .sort((teamA, teamB) =>
+      (teamA.name || "").localeCompare(teamB.name || "")
+    );
+  const enrolledTeams = teams.filter((team) => team.enrolled);
+
+  const { mutate: toggleTeam, isLoading: savingTeam } = useMutation(
+    ({ id, enrolled }) => {
+      const url = `/championship/${championshipId}/teams/${id}`;
+      return enrolled ? api.delete(url) : api.put(url);
+    },
+    {
+      onSuccess: (_, { name, enrolled }) =>
+        enqueueSnackbar(
+          `Goll!! ${name || "Time"} ${
+            enrolled ? "saiu do" : "entrou no"
+          } campeonato`,
+          { variant: "success" }
+        ),
+      onError: () =>
+        enqueueSnackbar("Na trave!! Ocorreu um erro ao mudar os times", {
+          variant: "error",
+        }),
+      onSettled: () => queryClient.invalidateQueries("teams"),
+    }
+  );
 
   const fetchChampionship = async () => {
     try {
@@ -38,22 +79,6 @@ export function useChampionship() {
       });
     }
   };
-
-  const fetchTeams = async () => {
-    try {
-      setLoading(true);
-      const { data } = await api.get(`/team`);
-      setTeams(data || []);
-      setLoading(false);
-    } catch (error) {
-      setLoading(false);
-      enqueueSnackbar("Na trave!! Ocorreu um erro ao buscar o times", {
-        variant: "error",
-      });
-    }
-  };
-
-
 
   const updateChampionshp = async (id) => {
     try {
@@ -138,7 +163,6 @@ export function useChampionship() {
       navigate("/");
       return;
     }
-    fetchTeams();
     fetchChampionship();
   }, []);
 
@@ -158,5 +182,9 @@ export function useChampionship() {
     setOpenResetChampionship,
     fetchChampionship,
     teams,
+    enrolledTeams,
+    loadingTeams,
+    savingTeam,
+    toggleTeam,
   };
 }
