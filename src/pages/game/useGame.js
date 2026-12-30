@@ -50,9 +50,13 @@ export function useGame() {
           "Na trave!!, esse jogador está com o máximo de infrações",
         PLAYERINMATCH: "Na trave!!, esse jogador já está nesse jogo",
       };
-      enqueueSnackbar(errorMessage[e.message.split(": ")[1]], {
-        variant: "error",
-      });
+      enqueueSnackbar(
+        errorMessage[e.message.split(": ")[1]] ||
+          "Na trave!! Ocorreu um erro ao ler o QR Code",
+        {
+          variant: "error",
+        }
+      );
     }
   };
 
